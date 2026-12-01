@@ -70,11 +70,13 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
 <ul><li>each issue still shows its role data, but nothing can be changed;</li><li>the report, the import and role settings are switched off.</li></ul>
 <p>Nothing is deleted, and everything works again once the subscription is active.</p>
 <h2 id="9-your-data">9. Your data</h2>
-<p>Everything RoleTime saves is in your own Jira site:</p>
-<ul><li><strong>Role data:</strong> the issue property <code>role-estimates</code>.</li><li><strong>Worklog roles:</strong> the worklog property <code>role-estimates-role</code>.</li><li><strong>Each space's role choice:</strong> Atlassian's app storage.</li></ul>
-<p>RoleTime sends nothing outside Atlassian. If you uninstall it, the role data on issues and worklogs stays in Jira, but each space's role choice is removed and has to be picked again after a reinstall. See the <a href="privacy.html">privacy policy</a>.</p>
+<p>RoleTime keeps its data in your Jira site and in Atlassian's app storage for your site:</p>
+<ul><li><strong>Role data:</strong> the issue property <code>role-estimates</code>, in your Jira.</li><li><strong>Worklog roles:</strong> the worklog property <code>role-estimates-role</code>, in your Jira.</li><li><strong>Each space's role choice:</strong> Atlassian's app storage.</li></ul>
+<p>RoleTime sends nothing outside Atlassian.</p>
+<p><strong>People:</strong> the only thing RoleTime stores about a person is their Atlassian account ID, for the roles they're chosen for. As Atlassian requires, RoleTime reports these account IDs to Atlassian once a week. If Atlassian says an account was closed, RoleTime removes that person from every role; the estimates and logged time stay.</p>
+<p><strong>If you uninstall RoleTime,</strong> the role data on issues and worklogs stays in Jira. Atlassian keeps the app storage, which holds each space's role choice, for 28 days and then deletes it. A reinstall doesn't bring it back, so choose each space's roles again. See the <a href="privacy.html">privacy policy</a>.</p>
 <p><strong>Why RoleTime asks for each Jira permission:</strong></p>
-<ul><li><strong>Read Jira work:</strong> reads issues, worklogs, roles and time tracking settings.</li><li><strong>Write Jira work:</strong> saves role data on issues, records worklogs and keeps the issue's estimate equal to the roles' sum.</li><li><strong>Read Jira users:</strong> shows people's names and pictures, for example in the person picker and in the CSV.</li><li><strong>App storage:</strong> remembers each space's chosen roles.</li></ul>
+<ul><li><strong>Read Jira work:</strong> reads issues, worklogs, roles and time tracking settings.</li><li><strong>Write Jira work:</strong> saves role data on issues, records worklogs and sets the issue's estimate to the roles' sum.</li><li><strong>Read Jira users:</strong> shows people's names and pictures, for example in the person picker and in the CSV.</li><li><strong>App storage:</strong> remembers each space's chosen roles and the progress of the weekly account report.</li><li><strong>Report personal data:</strong> reports the stored account IDs to Atlassian, so RoleTime can remove people whose accounts were closed.</li></ul>
 <h2 id="support">Support</h2>
 <p><a href="mailto:manohar.piridi@gmail.com">manohar.piridi@gmail.com</a></p>
 </main>

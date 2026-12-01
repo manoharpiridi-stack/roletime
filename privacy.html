@@ -44,8 +44,11 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
 <div class="table"><table><thead><tr><th>Information</th><th>Where it is kept</th></tr></thead><tbody>
 <tr><td>For each role on an issue: the Atlassian account ID of the person chosen for that role, and the role's original estimate, remaining estimate and logged time</td><td>In your Jira site, as an issue property named <code>role-estimates</code> on that issue</td></tr>
 <tr><td>The role a worklog was logged as (a role ID)</td><td>In your Jira site, as a worklog property named <code>role-estimates-role</code> on that worklog</td></tr>
-<tr><td>Which Jira roles each space uses (role IDs and names)</td><td>In Atlassian's Forge app storage for your site</td></tr></tbody></table></div>
+<tr><td>Which Jira roles each space uses (role IDs and names)</td><td>In Atlassian's Forge app storage for your site</td></tr>
+<tr><td>The progress of the weekly account report (dates and counts, no account IDs)</td><td>In Atlassian's Forge app storage for your site</td></tr></tbody></table></div>
 <p>RoleTime does not save names, email addresses or other profile details of people. It saves only Atlassian account IDs, and Jira shows the matching names.</p>
+<h2 id="closed-accounts">Closed accounts</h2>
+<p>Atlassian requires apps that store account IDs to report them. Once a week, RoleTime sends Atlassian the account IDs stored on your issues, using Atlassian's personal data reporting service. If Atlassian says an account has been closed, RoleTime removes that account from every role it was chosen for. The estimates and logged time stay.</p>
 <h2 id="what-roletime-reads-but-does-not-save">What RoleTime reads but does not save</h2>
 <p>To work, RoleTime reads data from your Jira site while people use it:</p>
 <ul><li>issues and their worklogs, estimates and properties</li><li>the space's roles</li><li>your site's time tracking settings</li><li>the Sprint field</li><li>whether the person using it may administer the space</li><li>people's display names, when someone copies the report as CSV</li></ul>
@@ -53,9 +56,9 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
 <h2 id="who-can-see-the-information">Who can see the information</h2>
 <ul><li>The data on issues and worklogs follows Jira's own rules. Anyone who can view an issue can see its role data, and so can other apps on your site that are allowed to read issues. This is the same as for any Jira issue property.</li><li>Changes are made under the permissions of the person using RoleTime. Someone who can't edit an issue can't change its role data.</li><li>Only space admins can choose a space's roles or run the import.</li></ul>
 <h2 id="logs">Logs</h2>
-<p>Atlassian's Forge platform keeps technical logs of the app's activity. For example: "space 10001: checked 25 issues, imported 3". These logs contain technical identifiers, such as site, space, issue and worklog IDs, plus counts and error messages. They do not contain estimates, comments or people's names. We use them only to find and fix problems. Atlassian sets how long these logs are kept.</p>
+<p>Atlassian's Forge platform keeps technical logs of the app's activity. For example: "space 10001: checked 25 issues, imported 3". These logs contain technical identifiers, such as site, space and issue IDs, plus counts, hour totals and error messages. They do not contain comments, people's names or account IDs. We use them only to find and fix problems. Atlassian sets how long these logs are kept.</p>
 <h2 id="when-you-stop-using-roletime">When you stop using RoleTime</h2>
-<ul><li><strong>If the subscription ends,</strong> the role data stays visible on each issue (read-only) and is not deleted.</li><li><strong>If you uninstall RoleTime,</strong> Atlassian removes the app's Forge storage, which holds each space's role choice. The role data on your issues and worklogs stays in your Jira site. You can delete it with Jira's REST API (issue and worklog properties), or by deleting the issues.</li></ul>
+<ul><li><strong>If the subscription ends,</strong> the role data stays visible on each issue (read-only) and is not deleted.</li><li><strong>If you uninstall RoleTime,</strong> Atlassian keeps the app's Forge storage, which holds each space's role choice, for 28 days and then deletes it. A reinstall starts with empty storage. The role data on your issues and worklogs stays in your Jira site. You can delete it with Jira's REST API (issue and worklog properties), or by deleting the issues.</li></ul>
 <h2 id="your-rights">Your rights</h2>
 <p>Your Jira site administrator controls the data RoleTime keeps in your site. Because we don't hold copies, requests to access or delete it are usually handled in Jira itself. For any privacy question or request, write to <a href="mailto:manohar.piridi@gmail.com">manohar.piridi@gmail.com</a>. We will answer within 30 days.</p>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
