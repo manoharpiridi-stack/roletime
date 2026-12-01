@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoleTime User Guide</title>
+<meta name="description" content="How to set up and use RoleTime for Jira: estimates, people and logged time per role.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#ffffff;--fg:#172b4d;--muted:#44546f;--line:#dcdfe4;--accent:#0c66e4;--code:#f1f2f4}
+@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--fg:#dee4ea;--muted:#9fadbc;--line:#38414a;--accent:#579dff;--code:#2c333a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:9px}
+header .brand{font-weight:700;font-size:19px}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
+main{padding-top:28px;padding-bottom:56px}
+h1{font-size:32px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-word}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+li{margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-top:18px;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt=""><span class="brand">RoleTime for Jira</span>
+<nav><a href="index.html">User guide</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main class="wrap">
+<h1 id="roletime-for-jira-user-guide">RoleTime for Jira: User Guide</h1>
+<p>RoleTime splits each Jira issue's work by role, such as Developers, Testers or Designers. Each role gets its own person, original estimate, remaining estimate and logged time.</p>
+<h2 id="1-set-up-a-space-space-admins-2-minutes">1. Set up a space (space admins, 2 minutes)</h2>
+<ol><li>Open the space and go to <strong>Space settings → Apps → RoleTime</strong>.</li><li>Tick the Jira roles your team estimates and logs time as, then click <strong>Save roles</strong>. The list shows the space's own Jira roles. To add a role such as "Testers", create it in Jira first.</li><li><strong>Show the panel on every issue.</strong> Jira shows an app's issue panel only where it has been added. A Jira admin does this once per space:<ul><li>Open any issue in the space and click the <strong>Apps</strong> button (•••) next to the issue's action buttons, then choose <strong>RoleTime</strong>.</li><li>In the RoleTime panel's ••• menu, choose <strong>Show for all work items</strong>.</li></ul></li></ol>
+<h2 id="2-plan-an-issue">2. Plan an issue</h2>
+<p>In the <strong>RoleTime</strong> panel on an issue, each role has:</p>
+<ul><li><strong>Person:</strong> who does this role's part of the work.</li><li><strong>Original estimate</strong> and <strong>Remaining:</strong> written the way Jira writes time, for example <code>2h 30m</code>, <code>1d</code> or <code>1w 2d</code>. A day and a week follow your site's time tracking settings.<ul><li>Leave Remaining blank and it becomes the original estimate minus the time already logged.</li></ul></li></ul>
+<p>Click <strong>Save estimates</strong>. When roles have estimates, the issue's own <strong>Original estimate</strong> and <strong>Remaining estimate</strong> become the sum of the roles. For this, the work type needs Jira's Time tracking field.</p>
+<h2 id="3-log-time-by-role">3. Log time by role</h2>
+<p>Under <strong>Log time</strong>, choose the role you worked as, the time spent, the date and an optional comment, then click <strong>Log time</strong>.</p>
+<ul><li>RoleTime records a normal Jira worklog, tagged with the role, so it appears in Jira's own Work log and time reports.</li><li>That role's remaining time goes down by the time you logged.</li></ul>
+<p><strong>Changes made elsewhere are picked up.</strong> When a role worklog is edited or deleted anywhere in Jira, RoleTime recalculates that role's logged time. Time that is removed goes back into the role's remaining time, as Jira does for the issue. Worklogs added outside RoleTime have no role, and the panel lists them separately as "logged without a role".</p>
+<h2 id="4-report">4. Report</h2>
+<p>The <strong>RoleTime report</strong> page in each space shows original, logged and remaining time <strong>by role</strong> and <strong>by person</strong>.</p>
+<ul><li>Pick a <strong>sprint</strong> to see that sprint's workload by person.</li><li>Click <strong>Show as CSV</strong> to copy the numbers into a spreadsheet. Times are in hours.</li><li>The report covers the 1,000 most recently updated issues you can see.</li></ul>
+<h2 id="5-search-with-jql">5. Search with JQL</h2>
+<div class="table"><table><thead><tr><th>Search</th><th>Finds</th></tr></thead><tbody>
+<tr><td><code>roleAssignee = currentUser()</code></td><td>issues where you have any role</td></tr>
+<tr><td><code>roleEstimateTotal &gt; 8</code></td><td>issues whose roles' original estimates add up to more than 8 hours</td></tr>
+<tr><td><code>roleRemainingTotal &gt; 0</code></td><td>issues with role work left</td></tr>
+<tr><td><code>roleLoggedTotal &gt;= 2</code></td><td>issues with at least 2 hours logged by role</td></tr></tbody></table></div>
+<h2 id="6-workflow-rules">6. Workflow rules</h2>
+<p>In the workflow editor, two rules appear under <strong>Marketplace rules → RoleTime</strong>:</p>
+<ul><li><strong>Every role has an estimate:</strong> a transition is allowed only when every role chosen for the space has an original estimate.</li><li><strong>Every role has a person:</strong> a transition is allowed only when every role has a person.</li></ul>
+<p>They need no setup. If RoleTime itself has a problem, the transition is allowed, so an app error never blocks people's work. If you stop using RoleTime, remove these rules from your workflows.</p>
+<h2 id="7-moving-from-tracking-estimation-for-jira">7. Moving from Tracking &amp; Estimation for Jira</h2>
+<p>RoleTime can copy your data from Tracking &amp; Estimation for Jira (by Adweb Software). RoleTime is not affiliated with Adweb Software.</p>
+<ol><li>In <strong>Space settings → Apps → RoleTime</strong>, click <strong>Use the same roles</strong> if it's shown, then <strong>Save roles</strong>.</li><li>Click <strong>Import</strong>. For every issue in the space, RoleTime copies:<ul><li>the person for each role</li><li>each role's original and remaining estimate</li><li>each role's logged time</li></ul></li><li>It also tags the old app's worklogs with RoleTime's role, so logged time per role keeps working after the old app is removed.</li></ol>
+<p>What to expect:</p>
+<ul><li>Issues that already have RoleTime data are skipped, unless you tick <strong>Replace</strong>.</li><li>The old app's own records are left untouched, so you can compare before removing it.</li><li>Running the import again is safe.</li><li>Large spaces are imported in batches, with progress shown.</li></ul>
+<h2 id="8-subscription">8. Subscription</h2>
+<p>Without an active subscription, RoleTime turns read-only:</p>
+<ul><li>each issue still shows its role data, but nothing can be changed;</li><li>the report, the import and role settings are switched off.</li></ul>
+<p>Nothing is deleted, and everything works again once the subscription is active.</p>
+<h2 id="9-your-data">9. Your data</h2>
+<p>Everything RoleTime saves is in your own Jira site:</p>
+<ul><li><strong>Role data:</strong> the issue property <code>role-estimates</code>.</li><li><strong>Worklog roles:</strong> the worklog property <code>role-estimates-role</code>.</li><li><strong>Each space's role choice:</strong> Atlassian's app storage.</li></ul>
+<p>RoleTime sends nothing outside Atlassian. If you uninstall it, the role data on issues and worklogs stays in Jira, but each space's role choice is removed and has to be picked again after a reinstall. See the <a href="privacy.html">privacy policy</a>.</p>
+<p><strong>Why RoleTime asks for each Jira permission:</strong></p>
+<ul><li><strong>Read Jira work:</strong> reads issues, worklogs, roles and time tracking settings.</li><li><strong>Write Jira work:</strong> saves role data on issues, records worklogs and keeps the issue's estimate equal to the roles' sum.</li><li><strong>Read Jira users:</strong> shows people's names and pictures, for example in the person picker and in the CSV.</li><li><strong>App storage:</strong> remembers each space's chosen roles.</li></ul>
+<h2 id="support">Support</h2>
+<p><a href="mailto:manohar.piridi@gmail.com">manohar.piridi@gmail.com</a></p>
+</main>
+<footer><div class="wrap">RoleTime for Jira is made by Piridi Murali Manohar Kumar. Contact: <a href="mailto:manohar.piridi@gmail.com">manohar.piridi@gmail.com</a>.<br>Jira is a trademark of Atlassian. RoleTime is not affiliated with Atlassian or with Adweb Software.</div></footer>
+</body>
+</html>

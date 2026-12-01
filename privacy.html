@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoleTime Privacy Policy</title>
+<meta name="description" content="What information RoleTime for Jira handles, where it is kept, and who can see it.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#ffffff;--fg:#172b4d;--muted:#44546f;--line:#dcdfe4;--accent:#0c66e4;--code:#f1f2f4}
+@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--fg:#dee4ea;--muted:#9fadbc;--line:#38414a;--accent:#579dff;--code:#2c333a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:9px}
+header .brand{font-weight:700;font-size:19px}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
+main{padding-top:28px;padding-bottom:56px}
+h1{font-size:32px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-word}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+li{margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-top:18px;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt=""><span class="brand">RoleTime for Jira</span>
+<nav><a href="index.html">User guide</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main class="wrap">
+<h1 id="roletime-for-jira-privacy-policy">RoleTime for Jira: Privacy Policy</h1>
+<p><strong>Effective date:</strong> 1 December 2026</p>
+<p>This policy explains what information the RoleTime for Jira app ("RoleTime") handles when it is installed on an Atlassian Jira Cloud site, where that information is kept, and who can see it. RoleTime is provided by Piridi Murali Manohar Kumar ("we").</p>
+<h2 id="the-short-version">The short version</h2>
+<ul><li>RoleTime runs entirely on Atlassian's own cloud platform (Atlassian Forge). We have no servers of our own, and RoleTime sends no data outside Atlassian.</li><li>Almost everything RoleTime saves is kept <strong>inside your own Jira site</strong>, attached to the issues and worklogs it belongs to.</li><li>We do not use cookies, analytics or tracking, and we do not sell or share data.</li><li>We cannot see your Jira data. We see it only if you send it to us yourself, for example in a support request.</li></ul>
+<h2 id="what-roletime-saves-and-where">What RoleTime saves, and where</h2>
+<div class="table"><table><thead><tr><th>Information</th><th>Where it is kept</th></tr></thead><tbody>
+<tr><td>For each role on an issue: the Atlassian account ID of the person chosen for that role, and the role's original estimate, remaining estimate and logged time</td><td>In your Jira site, as an issue property named <code>role-estimates</code> on that issue</td></tr>
+<tr><td>The role a worklog was logged as (a role ID)</td><td>In your Jira site, as a worklog property named <code>role-estimates-role</code> on that worklog</td></tr>
+<tr><td>Which Jira roles each space uses (role IDs and names)</td><td>In Atlassian's Forge app storage for your site</td></tr></tbody></table></div>
+<p>RoleTime does not save names, email addresses or other profile details of people. It saves only Atlassian account IDs, and Jira shows the matching names.</p>
+<h2 id="what-roletime-reads-but-does-not-save">What RoleTime reads but does not save</h2>
+<p>To work, RoleTime reads data from your Jira site while people use it:</p>
+<ul><li>issues and their worklogs, estimates and properties</li><li>the space's roles</li><li>your site's time tracking settings</li><li>the Sprint field</li><li>whether the person using it may administer the space</li><li>people's display names, when someone copies the report as CSV</li></ul>
+<p>It uses this data only to show the panel, the report and the settings pages, and to keep role totals up to date. It does not keep copies.</p>
+<h2 id="who-can-see-the-information">Who can see the information</h2>
+<ul><li>The data on issues and worklogs follows Jira's own rules. Anyone who can view an issue can see its role data, and so can other apps on your site that are allowed to read issues. This is the same as for any Jira issue property.</li><li>Changes are made under the permissions of the person using RoleTime. Someone who can't edit an issue can't change its role data.</li><li>Only space admins can choose a space's roles or run the import.</li></ul>
+<h2 id="logs">Logs</h2>
+<p>Atlassian's Forge platform keeps technical logs of the app's activity. For example: "space 10001: checked 25 issues, imported 3". These logs contain technical identifiers, such as site, space, issue and worklog IDs, plus counts and error messages. They do not contain estimates, comments or people's names. We use them only to find and fix problems. Atlassian sets how long these logs are kept.</p>
+<h2 id="when-you-stop-using-roletime">When you stop using RoleTime</h2>
+<ul><li><strong>If the subscription ends,</strong> the role data stays visible on each issue (read-only) and is not deleted.</li><li><strong>If you uninstall RoleTime,</strong> Atlassian removes the app's Forge storage, which holds each space's role choice. The role data on your issues and worklogs stays in your Jira site. You can delete it with Jira's REST API (issue and worklog properties), or by deleting the issues.</li></ul>
+<h2 id="your-rights">Your rights</h2>
+<p>Your Jira site administrator controls the data RoleTime keeps in your site. Because we don't hold copies, requests to access or delete it are usually handled in Jira itself. For any privacy question or request, write to <a href="mailto:manohar.piridi@gmail.com">manohar.piridi@gmail.com</a>. We will answer within 30 days.</p>
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
+<p>If RoleTime starts handling information differently, we will update this page and its effective date before the change takes effect.</p>
+<h2 id="contact">Contact</h2>
+<p>Piridi Murali Manohar Kumar, <a href="mailto:manohar.piridi@gmail.com">manohar.piridi@gmail.com</a></p>
+</main>
+<footer><div class="wrap">RoleTime for Jira is made by Piridi Murali Manohar Kumar. Contact: <a href="mailto:manohar.piridi@gmail.com">manohar.piridi@gmail.com</a>.<br>Jira is a trademark of Atlassian. RoleTime is not affiliated with Atlassian or with Adweb Software.</div></footer>
+</body>
+</html>
