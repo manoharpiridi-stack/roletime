@@ -47,6 +47,10 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
 <p>Under <strong>Log time</strong>, choose the role you worked as, the time spent, the date and an optional comment, then click <strong>Log time</strong>.</p>
 <ul><li>RoleTime records a normal Jira worklog, tagged with the role, so it appears in Jira's own Work log and time reports.</li><li>That role's remaining time goes down by the time you logged.</li></ul>
 <p><strong>Changes made elsewhere are picked up.</strong> When a role worklog is edited or deleted anywhere in Jira, RoleTime recalculates that role's logged time. Time that is removed goes back into the role's remaining time, as Jira does for the issue. Worklogs added outside RoleTime have no role, and the panel lists them separately as "logged without a role".</p>
+<h3 id="use-jira-s-own-log-work-button-optional-jira-admins">Use Jira's own Log work button (optional, Jira admins)</h3>
+<p>A Jira admin can make RoleTime the site's <strong>time tracking provider</strong>: go to <strong>Jira admin settings → Work items → Time tracking</strong> and set <strong>Time tracking provider</strong> to <strong>RoleTime (log work by role)</strong>. Then:</p>
+<ul><li><strong>Log work</strong>, in the issue's <strong>•••</strong> menu, asks which role the time was for, as well as the time, date and comment.</li><li>The <strong>Work log</strong> tab shows each entry's role, with <strong>Edit</strong> and <strong>Delete</strong>. You can also change an entry's role there, and the role totals follow.</li><li>Time can still be logged <strong>without a role</strong>, so spaces that don't use roles keep working.</li></ul>
+<p>To go back, choose Jira's own time tracking on the same page. Worklogs and role data are kept either way.</p>
 <h2 id="4-report">4. Report</h2>
 <p>The <strong>RoleTime report</strong> page in each space shows original, logged and remaining time <strong>by role</strong> and <strong>by person</strong>.</p>
 <ul><li>Pick a <strong>sprint</strong> to see that sprint's workload by person.</li><li>Click <strong>Show as CSV</strong> to copy the numbers into a spreadsheet. Times are in hours.</li><li>The report covers the 1,000 most recently updated issues you can see.</li></ul>
@@ -63,11 +67,16 @@ footer .wrap{padding-top:18px;padding-bottom:28px}
 <h2 id="7-moving-from-tracking-estimation-for-jira">7. Moving from Tracking &amp; Estimation for Jira</h2>
 <p>RoleTime can copy your data from Tracking &amp; Estimation for Jira (by Adweb Software). RoleTime is not affiliated with Adweb Software.</p>
 <ol><li>In <strong>Space settings → Apps → RoleTime</strong>, click <strong>Use the same roles</strong> if it's shown, then <strong>Save roles</strong>.</li><li>Click <strong>Import</strong>. For every issue in the space, RoleTime copies:<ul><li>the person for each role</li><li>each role's original and remaining estimate</li><li>each role's logged time</li></ul></li><li>It also tags the old app's worklogs with RoleTime's role, so logged time per role keeps working after the old app is removed.</li></ol>
+<ol><li>If Tracking &amp; Estimation was your site's time tracking provider, set the time tracking provider to <strong>RoleTime (log work by role)</strong> (Jira admin settings → Work items → Time tracking; see section 3).</li><li>Replace the old app's workflow rules with RoleTime's (section 6), and update saved filters and dashboards that use the old app's search names:</li></ol>
+<div class="table"><table><thead><tr><th>Tracking &amp; Estimation</th><th>RoleTime</th></tr></thead><tbody>
+<tr><td><code>assigneeByRoles</code></td><td><code>roleAssignee</code>, for example <code>roleAssignee = currentUser()</code></td></tr>
+<tr><td><code>timeTrackingByRoles</code></td><td><code>roleEstimateTotal</code>, <code>roleRemainingTotal</code> or <code>roleLoggedTotal</code> (totals in hours)</td></tr></tbody></table></div>
 <p>What to expect:</p>
 <ul><li>Issues that already have RoleTime data are skipped, unless you tick <strong>Replace</strong>.</li><li>The old app's own records are left untouched, so you can compare before removing it.</li><li>Running the import again is safe.</li><li>Large spaces are imported in batches, with progress shown.</li></ul>
 <h2 id="8-subscription">8. Subscription</h2>
 <p>Without an active subscription, RoleTime turns read-only:</p>
 <ul><li>each issue still shows its role data, but nothing can be changed;</li><li>the report, the import and role settings are switched off.</li></ul>
+<p>If RoleTime is your time tracking provider, <strong>Log work</strong> keeps working without roles, so nobody is blocked from logging time.</p>
 <p>Nothing is deleted, and everything works again once the subscription is active.</p>
 <h2 id="9-your-data">9. Your data</h2>
 <p>RoleTime keeps its data in your Jira site and in Atlassian's app storage for your site:</p>
